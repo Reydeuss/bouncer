@@ -1,0 +1,18 @@
+version: "3"
+
+tasks:
+  backend:
+    desc: Start the Go engine backend
+    dir: backend/bouncer
+    cmds:
+      - go run main.go
+
+  frontend:
+    desc: Start the Svelte engine frontend via Bun
+    dir: frontend
+    cmds:
+      - bun run dev
+
+  dev:
+    desc: Run both backend and frontend concurrently
+    deps: [backend, frontend]

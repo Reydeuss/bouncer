@@ -1,0 +1,26 @@
+# --- Frontend (Bun / Vite) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env*.local
+
+# --- Backend (Go) ---
+backend/bouncer/bouncer       # Compiled binary named after the folder
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+__debug_bin
+
+# --- OS / IDE Specific ---
+.DS_Store
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Docker
+.dockerignore

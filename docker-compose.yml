@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  # The Go WebSocket Engine
+  backend:
+    image: docker.io/library/golang:1.26-alpine
+    volumes:
+      - ./backend/bouncer:/app
+    working_dir: /app
+    command: go run main.go
+    ports:
+      - "8080:8080"
+
+  # The Bun/Svelte Frontend Engine
+  frontend:
+    image: docker.io/oven/bun:alpine
+    volumes:
+      - ./frontend:/app
+    working_dir: /app
+    command: sh -c "bun install && bun run dev -- --host"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
